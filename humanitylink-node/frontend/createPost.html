@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Create Post</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="brand">
+<img src="logo.png" class="logo-small">
+HumanityLink
+</div>
+
+<div class="page-title">CREATE POST</div>
+
+</div>
+
+<div class="center">
+
+<div class="card">
+
+<h2>Create Post</h2>
+
+<textarea id="content" placeholder="Describe your problem"></textarea>
+
+<select id="category">
+
+<option value="">Category</option>
+<option value="Emergency">Emergency</option>
+<option value="Harassment">Harassment</option>
+<option value="Medical">Medical</option>
+<option value="Social Help">Social Help</option>
+
+</select>
+
+<input type="file" id="postImage" accept="image/*" capture="environment">
+
+<button class="btn" onclick="createPost()">Post</button>
+
+</div>
+
+</div>
+
+<div class="bottom-nav">
+
+<a href="feed.html">🏠</a>
+<a href="createPost.html">➕</a>
+<a href="emergency.html">🚨</a>
+<a href="aiHelp.html">🤖</a>
+<a href="expertAdvice.html">📚</a>
+<a href="profile.html">👤</a>
+
+</div>
+
+</body>
+</html>

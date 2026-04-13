@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="brand">
+<img src="logo.png" class="logo-small">
+HumanityLink
+</div>
+
+<div class="page-title">PROFILE</div>
+
+</div>
+
+<div class="center">
+
+<div class="card">
+    <h2>My Profile</h2>
+
+    <img id="profilePic" class="profile-img" src="default-profile.png" alt="Profile Picture">
+    <h3 id="name">Name</h3>
+    <p id="email">Email</p>
+    <p id="phone">Phone</p>
+    <p id="blood group">Blood Group</p>
+    
+<br>
+
+<input type="file" id="profilePicInput" accept="image/*" style="display:none" onchange="uploadProfilePic(event)">
+
+<button onclick="uploadProfilePic()"> Upload Picture</button>
+
+
+<button class="btn logout" onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+<div class="bottom-nav">
+
+<a href="feed.html">🏠</a>
+<a href="createPost.html">➕</a>
+<a href="emergency.html">🚨</a>
+<a href="aiHelp.html">🤖</a>
+<a href="expertAdvice.html">📚</a>
+<a href="profile.html">👤</a>
+
+</div>
+
+</body>
+</html>

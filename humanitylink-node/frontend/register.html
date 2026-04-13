@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="center">
+
+<div class="card">
+
+<h2>Create Account</h2>
+
+<input id="fname" placeholder="First Name">
+
+<input id="lname" placeholder="Last Name">
+
+<select id="gender">
+<option value="">Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+</select>
+
+<input id="dob" type="date">
+
+<input id="blood" placeholder="Blood Group">
+
+<input id="phone" placeholder="Mobile">
+
+<input id="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+
+<textarea id="address" placeholder="Address"></textarea>
+
+<input id="profilePic" type="file">
+
+<button class="btn" onclick="registerUser()">Register</button>
+
+</div>
+
+</div>
+
+
+<div id="popup" class="popup">
+
+<h2>Welcome</h2>
+
+<p>Get Started with HumanityLink</p>
+
+<a href="feed.html">
+<button class="btn">Continue</button>
+</a>
+
+</div>
+
+<script>
+async function registerUser(){
+
+const firstName = document.getElementById("fname").value;
+const lastName = document.getElementById("lname").value;
+const gender = document.getElementById("gender").value;
+const dob = document.getElementById("dob").value;
+const bloodGroup = document.getElementById("blood").value;
+const phone = document.getElementById("phone").value;
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+const address = document.getElementById("address").value;
+
+try{
+
+const res = await fetch("http://localhost:5000/api/auth/register",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+firstName,
+lastName,
+gender,
+dob,
+bloodGroup,
+phone,
+email,
+address,
+password
+})
+});
+
+// 🔥 SAFE RESPONSE HANDLE
+let data;
+
+try{
+data = await res.json();
+}catch{
+throw new Error("Server did not return JSON");
+}
+
+// 🔥 CHECK STATUS
+if(!res.ok){
+throw new Error(data.message || "Registration failed");
+}
+
+if(data.success){
+
+alert("Registration successful");
+
+// FORCE redirect
+window.location.href = "login.html";
+
+}else{
+alert(data.message || "Registration failed");
+}
+
+}catch(err){
+
+console.error("REAL ERROR:", err);
+alert("Error: " + err.message);
+
+}
+
+}
+</script>
+
+
+</body>
+
+</html>
